@@ -1,12 +1,17 @@
 
+// 1. 컴포넌트 기반 개발
+// 2. useSate를 이용한 함수형 컴포넌트 변수 선언방법.
+// 3. 클릭 이벤트 처리를 통해 전개연산자로 원본 데이터를 수정하지 않고 데이터 업데이트방법. 
 import { useState } from "react";
 import "./App.css"
-import Board from "./components/Board";
+import Board from "./components/Board";//컴포넌트 기반 개발
 
+//App 함수.
 function App() {
-  const [history, setHistory] = useState([{ squares: Array(9).fill(null) }]);
-  const [xIsNext, setXIsNext] = useState(true);
-  const [stepNumber, setStepNumber] = useState(0);
+  //useState Hook을 이용하여 history,xIsNext,stepNumber 변수 상태 관리. 함수형 컴포넌트 사용.
+  const [history, setHistory] = useState([{ squares: Array(9).fill(null) }]);// 게임 진행 이력
+  const [xIsNext, setXIsNext] = useState(true);//다음 턴 플레이어를 결정.
+  const [stepNumber, setStepNumber] = useState(0);// 현재 턴 수를 표시.
 
 
   const calculateWinner = (squares) => {
@@ -47,7 +52,8 @@ function App() {
       return;
     }
     newSquares[i] = xIsNext ? 'X' : 'O';
-    setHistory([...newHistory, { squares: newSquares }]);
+    //...newHistory는 배열의 모든 요소를 새로운 배열로 복사함. ... 는 얉은 복사라서 다시 복사 안됨.
+    setHistory([...newHistory, { squares: newSquares }]); //기존 히스토리에 현재 게임 상태를 추가.
     setXIsNext(current => !current);
 
     setStepNumber(newHistory.length);
